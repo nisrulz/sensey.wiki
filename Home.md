@@ -1,4 +1,6 @@
-⚡ Sensey is an android library which makes detecting gestures, soooper easy 😄 
+⚡ Sensey is an android library which makes detecting gestures a breeze.
+
+> Featured in [#AndroidSweets - Issue #20](https://androidsweets.ongoodbits.com/2016/05/26/issue-20)
 
 + [Integration](https://github.com/nisrulz/sensey/wiki/Integration)
 + [Usage](https://github.com/nisrulz/sensey/wiki/Usage)
