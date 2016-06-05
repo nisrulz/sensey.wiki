@@ -67,6 +67,19 @@ Sensey.getInstance().init(context);
                     });
     ```
 
+  + Light
+    ```java
+    Sensey.getInstance().startLightetection(new LightDetector.LightListener() {
+            @Override public void onDark() {
+              // Dark
+            }
+
+            @Override public void onLight() {
+              // Light
+            }
+          });
+    ```
+
 
 + To disable detection for
     + Shake
@@ -84,4 +97,8 @@ Sensey.getInstance().init(context);
     + Proximity
     ```java
      Sensey.getInstance().stopProximityDetection();
+    ```
+    + Light
+    ```java
+     Sensey.getInstance().stopLightDetection();
     ```
