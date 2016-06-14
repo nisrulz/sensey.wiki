@@ -13,6 +13,16 @@ Sensey.getInstance().init(context);
                       }
                   });
     ```
+    
+    If you want to modify the `threshold` , pass an `int` as value
+    ```java
+    Sensey.getInstance().startShakeDetection(threshold, new ShakeDetector.ShakeListener() {
+                      @Override
+                      public void onShakeDetected() {
+                          // Shake detected, do something
+                      }
+                  });
+    ```
 
   + Flip
     ```java
@@ -79,6 +89,20 @@ Sensey.getInstance().init(context);
             }
           });
     ```
+
+    If you want to modify the `threshold` , pass an `int` as value
+    ```java
+    Sensey.getInstance().startLightetection(threshold,new LightDetector.LightListener() {
+            @Override public void onDark() {
+              // Dark
+            }
+
+            @Override public void onLight() {
+              // Light
+            }
+          });
+    ```
+
 
 
 + To disable detection for
