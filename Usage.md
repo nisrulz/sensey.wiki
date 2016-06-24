@@ -3,6 +3,8 @@
 Sensey.getInstance().init(context);
 ```
 
+-
+
 + Next to enable detection for
   + Shake
     ```java
@@ -102,6 +104,56 @@ Sensey.getInstance().init(context);
             }
           });
     ```
+  + TouchType
+    ```java
+    Sensey.getInstance().startTouchTypeDetection(new TouchTypeDetector.TouchTypListener() {
+            @Override public void onDoubleTap() {
+              System.out.println("Double Tap");
+            }
+
+            @Override public void onScroll(int scroll_dir) {
+              switch (scroll_dir) {
+                case TouchTypeDetector.SCROLL_DIR_UP:
+                  System.out.println("Scrolling Up");
+                  break;
+                case TouchTypeDetector.SCROLL_DIR_DOWN:
+                  System.out.println("Scrolling Down");
+                  break;
+                case TouchTypeDetector.SCROLL_DIR_LEFT:
+                  System.out.println("Scrolling Left");
+                  break;
+                case TouchTypeDetector.SCROLL_DIR_RIGHT:
+                  System.out.println("Scrolling Right");
+                  break;
+              }
+            }
+
+            @Override public void onSingleTap() {
+              System.out.println("Single Tap");
+            }
+
+            @Override public void onSwipeLeft() {
+              System.out.println("Swipe Left");
+            }
+
+            @Override public void onSwipeRight() {
+              System.out.println("Swipe Right");
+            }
+
+            @Override public void onLongPress() {
+              System.out.println("Long press");
+            }
+          });
+
+     // IMPORTANT : Implement this to intercept touch action in activity
+      @Override public boolean dispatchTouchEvent(MotionEvent event) {
+       // Setup onTouchEvent for detecting type of touch gesture
+       Sensey.getInstance().setupDispatchTouchEvent(event);
+         return super.dispatchTouchEvent(event);
+       }
+
+    ```
+
 
 
 
@@ -125,4 +177,8 @@ Sensey.getInstance().init(context);
     + Light
     ```java
      Sensey.getInstance().stopLightDetection();
+    ```
+    + TouchType
+    ```java
+     Sensey.getInstance().stopTouchTypeDetection();
     ```
