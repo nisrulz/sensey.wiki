@@ -24,7 +24,7 @@ Sensey.getInstance().init(context);
     
     If you want to modify the `threshold` , pass an `int` as value
     ```java
-    Sensey.getInstance().startShakeDetection(shakeListener);
+    Sensey.getInstance().startShakeDetection(threshold,shakeListener);
     ```
     + To stop listening for Shake gesture, pass the instance `shakeListener` to `stopShakeDetection()` function
     ```java
