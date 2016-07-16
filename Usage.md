@@ -132,14 +132,13 @@ Sensey.getInstance().stopLightDetection(lightListener);
 
 ### For Touch based gestures
 
-> ***IMPORTANT*** : Implement this to intercept touch actions in activity by overriding the `dispatchTouchEvent`.
+***IMPORTANT*** : Implement this to intercept touch actions in activity by overriding the `dispatchTouchEvent`.
 ```java
  @Override public boolean dispatchTouchEvent(MotionEvent event) {
     // Setup onTouchEvent for detecting type of touch gesture
     Sensey.getInstance().setupDispatchTouchEvent(event);
     return super.dispatchTouchEvent(event);
  }
-
 ```
 
 ### PinchScale
