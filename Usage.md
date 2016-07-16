@@ -172,6 +172,8 @@ Sensey.getInstance().startPinchScaleDetection(pinchScaleListener);
 Sensey.getInstance().stopPinchScaleDetection();
 ```
 
+> Don't forget to implement `dispatchTouchEvent()` as explained [here](https://github.com/nisrulz/sensey/wiki/Usage#for-touch-based-gestures)
+
 
 ### TouchType
 + Create an instance of TouchTypListener
@@ -247,3 +249,5 @@ Sensey.getInstance().startTouchTypeDetection(touchTypListener);
 ```java
 Sensey.getInstance().stopTouchTypeDetection();
 ```
+
+> Don't forget to implement `dispatchTouchEvent()` as explained [here](https://github.com/nisrulz/sensey/wiki/Usage#for-touch-based-gestures)
