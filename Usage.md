@@ -106,6 +106,25 @@ Sensey.getInstance().startProximityDetection(proximityListener);
 Sensey.getInstance().stopProximityDetection(proximityListener);
 ```
 
+### Wave
++ Create an instance of WaveListener
+```java
+WaveDetector.WaveListener waveListener=new WaveDetector.WaveListener() {
+   @Override public void onWave() {
+        // Wave of hand gesture detected
+   }
+};
+```
++ Now to start listening for Wave gesture, pass the instance `waveListener` to `startWaveDetection()` function
+```java
+Sensey.getInstance().startWaveDetection(waveListener);
+```
+
++ To stop listening for Wave gesture, pass the instance `waveListener` to `stopWaveDetection()` function
+```java
+Sensey.getInstance().stopWaveDetection(waveListener);
+```
+
 ### Light
 + Create an instance of LightListener
 ```java
