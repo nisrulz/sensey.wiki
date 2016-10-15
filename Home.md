@@ -26,6 +26,7 @@
     + onNear
     + onFar
  1. [Shake](https://github.com/nisrulz/sensey/wiki/Usage#shake)
+ 1. [Wave](https://github.com/nisrulz/sensey/wiki/Usage#wave)
  1. [TouchType](https://github.com/nisrulz/sensey/wiki/Usage#touchtype)
     + onDoubleTap
     + onScroll(direction)
