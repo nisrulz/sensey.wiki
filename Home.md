@@ -5,7 +5,7 @@
 + [License-(Apache-2.0)](https://github.com/nisrulz/sensey/wiki/License-(Apache-2.0))
 
 
-### Supported gestures
+# Supported gestures
 
  1. [Flip](https://github.com/nisrulz/sensey/wiki/Usage#flip)
     + onFaceUp
@@ -27,6 +27,10 @@
     + onFar
  1. [Shake](https://github.com/nisrulz/sensey/wiki/Usage#shake)
  1. [Wave](https://github.com/nisrulz/sensey/wiki/Usage#wave)
+ 1. [Chop](https://github.com/nisrulz/sensey/wiki/Usage#chop)
+ 1. [WristTwist](https://github.com/nisrulz/sensey/wiki/Usage#wristtwist)
+ 1. [Movement](https://github.com/nisrulz/sensey/wiki/Usage#movement)
+ 1. [SoundLevel](https://github.com/nisrulz/sensey/wiki/Usage#soundlevel)
  1. [TouchType](https://github.com/nisrulz/sensey/wiki/Usage#touchtype)
     + onDoubleTap
     + onScroll(direction)
