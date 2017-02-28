@@ -1,8 +1,16 @@
-> The way listeners are passed,registered and unregistered has been changed since version `1.4.0`.
+> The way listeners are passed, registered and unregistered has been changed since version `1.4.0`.
 
-## Initialize Sensey under your onCreate() in the activity/service
+## Setup
+### Initialize Sensey,under your `onCreate()` in the activity/service, call
 ```java
 Sensey.getInstance().init(context);
+```
+
+### To stop Sensey, under your `onDestroy()` in the activity/service, call
+```java
+ // *** IMPORTANT ***
+ // Stop Sensey and release the context held by it
+ Sensey.getInstance().stop();
 ```
 
 ## Next to enable detection for
@@ -243,7 +251,7 @@ Sensey.getInstance().stopLightDetection(lightListener);
 ```
 
 
-### For Touch based gestures
+### For Touch-based gestures
 
 ***IMPORTANT*** : Implement this to intercept touch actions in activity by overriding the `dispatchTouchEvent`.
 ```java
@@ -293,11 +301,11 @@ Sensey.getInstance().stopPinchScaleDetection();
 ```java
 TouchTypeDetector.TouchTypListener touchTypListener=new TouchTypeDetector.TouchTypListener() {
    @Override public void onTwoFingerSingleTap() {
-         // Two finger single tap
+         // Two fingers single tap
    }
 
    @Override public void onThreeFingerSingleTap() {
-         // Three finger single tap
+         // Three fingers single tap
    }
 
    @Override public void onDoubleTap() {
