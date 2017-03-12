@@ -5,6 +5,16 @@
 ```java
 Sensey.getInstance().init(context);
 ```
+If you wish to alter the sampling period of data by Sensey, use the below `init` function 
+```java
+Sensey.getInstance().init(context,samplingPeriod)
+```
+
+where `samplingPeriod` can be anyone from the below options
+  + `Sensey.SAMPLING_PERIOD_FASTEST`
+  + `Sensey. SAMPLING_PERIOD_GAME`  
+  + `Sensey. SAMPLING_PERIOD_NORMAL` // Default
+  + `Sensey. SAMPLING_PERIOD_UI`
 
 ### To stop Sensey, under your `onDestroy()` in the activity/service, call
 ```java
@@ -152,6 +162,59 @@ Sensey.getInstance().startFlipDetection(flipListener);
 + To stop listening for Flip gesture, pass the instance `flipListener` to `stopFlipDetection()` function
 ```java
 Sensey.getInstance().stopFlipDetection(flipListener);
+```
+
+
+### RotationAngle
++ Create an instance of RotationAngleListener
+```java
+RotationAngleDetector.RotationAngleListener rotationAngleListener =new RotationAngleDetector.RotationAngleListener() {
+    @Override
+    public void onRotation(float angleInAxisX, float angleInAxisY, float angleInAxisZ) {
+      // Do something with the angles, values are in degrees
+  }
+};
+```
++ Now to start listening for RotationAngle gesture, pass the instance `rotationAngleListener` to `startRotationAngleDetection()` function
+```java
+Sensey.getInstance().startRotationAngleDetection(rotationAngleListener);
+```
+
++ To stop listening for RotationAngle gesture, pass the instance `rotationAngleListener` to `stopRotationAngleDetection()` function
+```java
+Sensey.getInstance().stopRotationAngleDetection(rotationAngleListener);
+```
+
+### TiltDirection
++ Create an instance of TiltDirectionListener
+```java
+TiltDirectionDetector.TiltDirectionListener tiltDirectionListener=new TiltDirectionDetector.TiltDirectionListener() {
+  @Override
+  public void onTiltInAxisX(int direction) {
+    // Do something with tilt direction on x-axis
+  }
+
+  @Override
+  public void onTiltInAxisY(int direction) {
+    // Do something with tilt direction on y-axis
+  }
+
+  @Override
+  public void onTiltInAxisZ(int direction) {
+    // Do something with tilt direction on z-axis
+  }
+};
+```
+where `direction` can have either of the value:`TiltDirectionDetector.DIRECTION_CLOCKWISE` or `TiltDirectionDetector.DIRECTION_ANTICLOCKWISE`
+
++ Now to start listening for TiltDirection gesture, pass the instance `TiltDirectionListener` to `startTiltDirectionDetection()` function
+```java
+Sensey.getInstance().startTiltDirectionDetection(TiltDirectionListener);
+```
+
++ To stop listening for TiltDirection gesture, pass the instance `TiltDirectionListener` to `stopTiltDirectionDetection()` function
+```java
+Sensey.getInstance().stopTiltDirectionDetection(TiltDirectionListener);
 ```
 
 ### Orientation
