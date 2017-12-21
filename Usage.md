@@ -79,6 +79,88 @@ Sensey.getInstance().startMovementDetection(threshold,timeBeforeDeclaringStation
 Sensey.getInstance().stopMovementDetection(movementListener);
 ```
 
+
+### PickupDevice
++ Create an instance of PickupDeviceListener
+```java
+PickupDeviceDetector.PickupDeviceListener pickupDeviceListener = new PickupDeviceDetector.PickupDeviceListener() {
+        @Override
+        public void onDevicePickedUp() {
+            // Device picked up
+        }
+
+        @Override
+        public void onDevicePutDown() {
+           // Device put down
+        }
+};
+```
++ Now to start listening for PickupDevice gesture, pass the instance `pickupDeviceListener` to `startPickupDeviceDetection()` function
+```java
+Sensey.getInstance().startPickupDeviceDetection(pickupDeviceListener);
+```
++ To stop listening for PickupDevice gesture, pass the instance `pickupDeviceListener` to `stopPickupDeviceDetection()` function
+```java
+Sensey.getInstance().stopPickupDeviceDetection(pickupDeviceListener);
+```
+
+
+### Scoop
++ Create an instance of ScoopListener
+```java
+ScoopDetector.ScoopListener scoopListener=new ScoopDetector.ScoopListener() {
+        @Override
+        public void onScooped() {
+            // Scoop gesture detected, do something
+        }
+};
+```
++ Now to start listening for Scoop gesture, pass the instance `scoopListener` to `startScoopDetection()` function
+```java
+Sensey.getInstance().startScoopDetection(scoopListener);
+```
++ To stop listening for Scoop gesture, pass the instance `scoopListener` to `stopScoopDetection()` function
+```java
+Sensey.getInstance().stopScoopDetection(scoopListener);
+```
+
+### Steps
++ Create an instance of ScoopListener
+```java
+StepListener stepListener= new StepListener() {
+        @Override
+        public void stepInformation(final int noOfSteps, 
+                                    final float distanceInMeter, 
+                                    final int stepActivityType) {
+        // Steps are detected
+        String typeOfActivity;
+        switch (stepActivityType) {
+            case StepDetectorUtil.ACTIVITY_RUNNING:
+                // Running;
+                break;
+            case StepDetectorUtil.ACTIVITY_WALKING:
+                // Walking;
+                break;
+            default:
+                // Not moving, still;
+                break;
+        }
+            
+        }
+};
+```
++ Now to start listening for Steps, pass the instance `stepListener` to `startStepDetection()` function
+```java
+Sensey.getInstance().startStepDetection(context, stepListener, StepDetectorUtil.MALE);
+```
+> where `StepDetectorUtil` has 2 possible values `MALE` and `FEMALE` as the third argument.
+
++ To stop listening for Steps, pass the instance `stepListener` to `stopStepDetection()` function
+```java
+Sensey.getInstance().stopStepDetection(stepListener);
+```
+
+
 ### Chop
 + Create an instance of ChopListener
 ```java
